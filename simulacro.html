@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>SIMULACRO - Incidente de seguridad</title>
+<style>
+  html,body { height:100%; margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial; }
+  .full {
+    display:flex; align-items:center; justify-content:center; flex-direction:column;
+    height:100%; background: linear-gradient(180deg,#2b0000 0%, #3a0000 50%, #1b0000 100%);
+    color:#fff; text-align:center; padding:24px; box-sizing:border-box;
+  }
+  .big { font-size:clamp(20px,4vw,44px); font-weight:700; margin:8px 0; }
+  .notice { font-size:clamp(12px,2vw,18px); color:#ffd1d1; margin-bottom:20px; }
+  .sim { background:#fff0; padding:8px 14px; border:2px dashed #ffd1d1; color:#ffd1d1; border-radius:6px; margin-bottom:12px; font-weight:700; }
+  .panel { background:rgba(255,255,255,0.05); padding:18px; border-radius:10px; max-width:620px; width:100%; box-shadow:0 8px 30px rgba(0,0,0,0.6); }
+  label, input { display:block; width:100%; }
+  input[type="password"] { padding:10px 12px; margin-top:8px; margin-bottom:12px; border-radius:6px; border:1px solid rgba(255,255,255,0.15); background:rgba(255,255,255,0.03); color:#fff; font-size:16px; }
+  button { padding:10px 14px; border-radius:6px; border:0; cursor:pointer; font-weight:700; }
+  .btn-ok { background:#00a000; color:#fff; }
+  .btn-info { background:transparent; border:1px solid rgba(255,255,255,0.12); color:#fff; margin-left:8px; }
+  .small { font-size:13px; color:#ffecec; margin-top:10px; }
+  footer { position:fixed; bottom:12px; left:12px; right:12px; text-align:center; color:#f7dede; font-size:12px; }
+</style>
+</head>
+<body>
+  <div class="full" role="main" aria-live="polite">
+    <div class="panel" id="panel">
+      <div class="sim">⚠️ SIMULACRO — EJERCICIO DE SEGURIDAD ⚠️</div>
+      <div class="big">Su equipo ha sido <em>simulado</em> como comprometido</div>
+      <div class="notice">
+        Este es un ejercicio de entrenamiento. <strong>NO es un incidente real.</strong>
+        Siga las instrucciones internas: contacte al soporte de TI y no intente manipular sistemas.
+      </div>
+
+      <div style="margin-top:12px;">
+        <p style="text-align:left; color:#ffdcd6; font-weight:600;">Acciones requeridas</p>
+        <ol style="text-align:left; color:#ffdcd6; padding-left:18px; margin:6px 0 12px 0;">
+          <li>No apagar el equipo.</li>
+          <li>Contactar al responsable de seguridad: <strong id="contactText">TI - Ext. 1234</strong>.</li>
+          <li>Proporcione el código del simulacro (se provee al responsable).</li>
+        </ol>
+      </div>
+
+      <div style="margin-top:6px;">
+        <label for="pwd" style="text-align:left; color:#ffdcd6; font-weight:600;">Ingrese contraseña para finalizar el simulacro</label>
+        <input id="pwd" type="password" autocomplete="off" placeholder="Contraseña (proporcionada por TI)" />
+        <div style="display:flex; justify-content:flex-end; margin-top:6px;">
+          <button class="btn-info" id="helpBtn" onclick="showInfo()">¿Qué hago?</button>
+          <button class="btn-ok" id="okBtn" onclick="tryUnlock()">Enviar</button>
+        </div>
+        <div id="msg" class="small" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+
+  <footer>SIMULACRO CONTROLADO — Si no estaba informado, contacte a TI inmediatamente. </footer>
+
+<script>
+  // ========== CONFIGURA ESTO ==========
+  const PASSWORD = "SIM2025";              // <-- cambia la contraseña aquí
+  const CONTACT_TEXT = "TI - Ext. 1234";   // <-- cambia el contacto aquí
+  // ====================================
+
+  document.getElementById('contactText').textContent = CONTACT_TEXT;
+  const pwdInput = document.getElementById('pwd');
+  const msg = document.getElementById('msg');
+
+  function tryUnlock(){
+    const v = pwdInput.value || "";
+    if(v === PASSWORD){
+      msg.style.color = "#bfffc3";
+      msg.textContent = "Contraseña correcta. Simulacro finalizado. Puede cerrar esta ventana.";
+      pwdInput.disabled = true;
+      document.getElementById('okBtn').disabled = true;
+      document.getElementById('helpBtn').disabled = true;
+    } else {
+      msg.style.color = "#ffd2d2";
+      msg.textContent = "Contraseña incorrecta. Llame al responsable de TI (" + CONTACT_TEXT + ").";
+      pwdInput.value = "";
+      pwdInput.focus();
+    }
+  }
+
+  function showInfo(){
+    alert("SIMULACRO: Este es un ejercicio de entrenamiento.\n\nAcción recomendada: contacte al responsable de TI, no ejecute acciones por su cuenta.\n\nContacto: " + CONTACT_TEXT);
+  }
+
+  // Prevenir cierre accidental sin aviso
+  window.addEventListener('beforeunload', function (e) {
+    e.returnValue = "Esta ventana forma parte de un simulacro controlado. ¿Seguro que desea salir?";
+  });
+
+  // Opcional: foco en input
+  pwdInput.focus();
+</script>
+</body>
+</html>
